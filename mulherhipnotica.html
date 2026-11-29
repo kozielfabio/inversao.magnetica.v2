@@ -9,7 +9,6 @@
 <!-- Pixel da Meta -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','1208952827491954');
 fbq('init','1817606176159125');
 fbq('track','PageView');
 </script>
@@ -47,6 +46,8 @@ section{position:relative;overflow:hidden}
 /* contagem no topo */
 .tbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;background:linear-gradient(90deg,#3A1624,#5A2236,#3A1624);color:#FBE9EE;font-size:13.5px;font-weight:700;line-height:1.2;padding:9px 12px;text-align:center;border-bottom:1px solid rgba(235,163,183,.25)}
 .tbar b{font-variant-numeric:tabular-nums;font-size:15.5px;font-weight:800;color:var(--gold);background:rgba(0,0,0,.28);border-radius:8px;padding:3px 9px;min-width:62px}
+.renew .tbar{animation:renewF .65s 4}
+@keyframes renewF{50%{filter:brightness(1.5) saturate(1.2)}}
 .hot .tbar{background:#8A2440}
 .hot .tbar b{color:#fff;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:.55}}
@@ -404,7 +405,6 @@ function emb(i){var k=i.getAttribute('data-emb')||(i.getAttribute('src')||'').sp
 </script>
 </head>
 <body>
-<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1208952827491954&amp;ev=PageView&amp;noscript=1"></noscript>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1817606176159125&amp;ev=PageView&amp;noscript=1"></noscript>
 
 <div class="tbar" id="tbar"><span id="tbarTxt">⏳ Sua condição especial expira em</span> <b data-clock>14:34</b></div>
@@ -593,7 +593,7 @@ function emb(i){var k=i.getAttribute('data-emb')||(i.getAttribute('src')||'').sp
           <li><b>3</b><span>Copia o código, cola no app do banco e pronto. <strong>O acesso chega no seu e-mail.</strong></span></li>
         </ol>
       </div>
-      <p class="warn" data-warn>Quando o tempo zerar, o valor de R$ 17,00 sai do ar pra você.</p>
+      <p class="warn" data-warn>Garante agora, enquanto o relógio tá rodando.</p>
     </div>
     <div class="gtee reveal">
       <img onerror="emb(this)" src="src/img/30-DIAS-FINAL-1.svg" alt="Selo de garantia de 30 dias" width="74" height="74" loading="lazy">
@@ -675,14 +675,11 @@ function emb(i){var k=i.getAttribute('data-emb')||(i.getAttribute('src')||'').sp
   'use strict';
   /* ============ CONFIGURAÇÃO ============
      CHECKOUT: link da oferta de R$ 17,00.
-     CHECKOUT_CHEIO: link da oferta de R$ 97 (crie na Cakto e cole aqui).
-     A contagem de 14:34 começa quando a pessoa abre a página e continua de onde
-     parou se ela recarregar. Quando zera, a condição de R$ 17,00 acaba pra ela:
-       com CHECKOUT_CHEIO preenchido, os botões passam pro R$ 97;
-       sem ele, os botões de compra se fecham. */
+     DURACAO: tempo da primeira contagem (14:34).
+     EXTRA_MIN: minutos que libera quando o tempo zera. A compra nunca fecha. */
   var CHECKOUT = 'https://pay.cakto.com.br/nv3yhih_1361761';
-  var CHECKOUT_CHEIO = '';
   var DURACAO = 14 * 60 + 34;
+  var EXTRA_MIN = 10;
 
   document.documentElement.className+=' js';
   var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -723,46 +720,37 @@ function emb(i){var k=i.getAttribute('data-emb')||(i.getAttribute('src')||'').sp
     var fp=$('forPat');fp.querySelector('span').textContent='Feito pra quem tem o padrão '+p.name;fp.hidden=false;
   }
 
-  /* ===== contagem de 14:34 por pessoa ===== */
-  var KEY='pif_oferta_ate',until=parseInt(store.get(KEY)||'0',10),now=Date.now();
-  if(!until||until-now>DURACAO*1000){until=now+DURACAO*1000;store.set(KEY,String(until))}
+  /* ===== contagem por pessoa =====
+     Primeira vez: 14:34. Continua de onde parou se ela recarregar.
+     Quando zera, ela continua podendo comprar: libera mais 10 minutos e o relógio volta a rodar.
+     Se ela voltar outro dia, já entra com os 10 minutos extras rodando. */
+  var KEY='pif_oferta_ate',KEY2='pif_oferta_extra',until=parseInt(store.get(KEY)||'0',10),now=Date.now();
+  if(!until||until-now>DURACAO*1000){until=now+DURACAO*1000;store.set(KEY,String(until));store.set(KEY2,'')}
   var clocks=all('[data-clock]'),mm=document.querySelector('[data-mm]'),ss=document.querySelector('[data-ss]'),sc=document.querySelector('[data-sticky-clock]');
-  var ended=false;
   function two(n){return (n<10?'0':'')+n}
-  function tick(){
-    var left=Math.max(0,Math.ceil((until-Date.now())/1000)),m=Math.floor(left/60),s=left%60,txt=two(m)+':'+two(s);
-    clocks.forEach(function(c){c.textContent=txt});mm.textContent=two(m);ss.textContent=two(s);sc.textContent='expira em '+txt;
-    document.body.classList.toggle('hot',left>0&&left<=300);
-    if(left<=0){if(!ended){ended=true;expire()}return}
-    setTimeout(tick,1000-(Date.now()%1000)+5);
+  function extraMode(){
+    document.body.classList.add('extra');
+    $('tbarTxt').textContent='⏳ Liberei mais '+EXTRA_MIN+' minutos pra você:';
+    $('cdT').textContent='Seu tempo tinha acabado. Liberei mais '+EXTRA_MIN+' minutos:';
+    all('[data-warn]').forEach(function(x){x.textContent='Esses minutos extras são pra você não perder. Garante agora.'});
   }
-  function expire(){
-    document.body.classList.add('expired');
-    $('tbarTxt').textContent='Sua condição especial expirou';
-    clocks.forEach(function(c){c.hidden=true});
-    $('cdT').textContent='A condição de R$ 17,00 saiu do ar';
-    all('[data-save],[data-warn],[data-timer],[data-pix],[data-why]').forEach(function(x){x.hidden=true});
-    if(CHECKOUT_CHEIO){
-      setCheckout(CHECKOUT_CHEIO);
-      all('[data-price]').forEach(function(pr){
-        var r1=pr.querySelector('.row1');if(r1)r1.innerHTML='<span>A condição do resultado acabou</span>';
-        pr.querySelector('.v').textContent='97';pr.querySelector('.d').textContent=',00';
-        var nt=pr.querySelector('.note');if(nt)nt.textContent='pagamento único';
-      });
-      document.querySelector('[data-sticky-price]').textContent='R$ 97,00';
-      var st=document.querySelector('.sticky .pr s');if(st)st.hidden=true;sc.hidden=true;
-    }else{
-      all('[data-price]').forEach(function(pr){pr.innerHTML='<p class="closed">Essa condição saiu do ar pra você.</p>'});
-      all('a[data-checkout]').forEach(function(a){
-        a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.className='btn shut';a.textContent='Condição encerrada';
-      });
-      $('sticky').hidden=true;
-    }
+  function renew(){
+    until=Date.now()+EXTRA_MIN*60*1000;store.set(KEY,String(until));store.set(KEY2,'1');extraMode();
+    document.body.classList.add('renew');setTimeout(function(){document.body.classList.remove('renew')},2600);
+  }
+  if(until<=now)renew();else if(store.get(KEY2)==='1')extraMode();
+  function tick(){
+    var left=Math.max(0,Math.ceil((until-Date.now())/1000));
+    if(left<=0){renew();left=EXTRA_MIN*60}
+    var m=Math.floor(left/60),s=left%60,txt=two(m)+':'+two(s);
+    clocks.forEach(function(c){c.textContent=txt});mm.textContent=two(m);ss.textContent=two(s);sc.textContent='expira em '+txt;
+    document.body.classList.toggle('hot',left<=300);
+    setTimeout(tick,1000-(Date.now()%1000)+5);
   }
   tick();
 
   /* Pixel: viu a oferta e tocou pra comprar (a compra em si é marcada no checkout) */
-  function preco(){return (ended&&CHECKOUT_CHEIO)?97:17}
+  function preco(){return 17}
   try{if(typeof fbq==='function')fbq('track','ViewContent',{content_name:'Plano 7 dias',value:preco(),currency:'BRL'})}catch(e){}
   var icSent=false;
   document.addEventListener('click',function(e){
@@ -772,6 +760,8 @@ function emb(i){var k=i.getAttribute('data-emb')||(i.getAttribute('src')||'').sp
     function go(){if(gone)return;gone=true;location.href=href}
     try{if(!icSent&&typeof fbq==='function'){icSent=true;fbq('track','InitiateCheckout',{content_name:'Plano 7 dias',value:preco(),currency:'BRL'});e.preventDefault();setTimeout(go,250)}}catch(x){}
   });
+  /* voltou da Cakto pelo botão de voltar: o próximo clique em comprar conta de novo */
+  window.addEventListener('pageshow',function(e){if(e.persisted)icSent=false});
 
   /* vídeo: some enquanto não tiver o código do player */
   if(!$('vslBox').querySelector('*'))$('vslSec').hidden=true;
