@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="es-MX">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Faça ele correr atrás de você · Teste de 2 minutos</title>
-<meta name="description" content="Pare de correr atrás. Descubra em 2 minutos o padrão que tá te fazendo correr. E como virar esse jogo.">
+<title>Haz que él te busque · Test de 2 minutos</title>
+<meta name="description" content="Deja de perseguirlo. Descubre en 2 minutos el patrón que te tiene corriendo detrás de él. Y cómo voltear la jugada.">
 <meta name="theme-color" content="#0E0A09">
 <!-- Pixel da Meta -->
 <script>
@@ -105,27 +105,27 @@ h1 em{display:block;font-style:italic;color:var(--rose);margin-top:4px}
 
 <div class="wrap">
   <section class="hero">
-    <span class="tag"><i></i>Teste grátis · 2 minutos</span>
-    <h1>Pare de correr atrás. <em>Faça ele correr.</em></h1>
-    <p class="lead">Toda vez que você insiste, ele relaxa. <b>Descobre seu padrão em 2 minutos.</b></p>
+    <span class="tag"><i></i>Test gratis · 2 minutos</span>
+    <h1>Deja de perseguirlo. <em>Haz que él te busque.</em></h1>
+    <p class="lead">Cada vez que insistes, él se relaja. <b>Descubre tu patrón en 2 minutos.</b></p>
 
-    <span class="scene-h">é assim quando o jogo vira ↓</span>
-    <div class="phone" aria-label="Cena ilustrativa de conversa">
-      <div class="ph-top"><span class="av">E</span><div><strong>Ele</strong><span id="st">visto por último ontem</span></div></div>
+    <span class="scene-h">cuando se voltea la tortilla ↓</span>
+    <div class="phone" aria-label="Escena ilustrativa de una conversación">
+      <div class="ph-top"><span class="av">E</span><div><strong>Él</strong><span id="st">últ. vez ayer</span></div></div>
       <div class="msgs" id="msgs">
-        <div class="m him">Sumida 👀<small>21:04</small></div>
-        <div class="m him">Tá brava comigo?<small>21:04</small></div>
-        <div class="m him">Posso te ver hoje?<small>21:05</small></div>
-        <div class="m her">Hoje não dá 😌<small>23:41</small></div>
+        <div class="m him">Andas bien perdida 👀<small>21:04</small></div>
+        <div class="m him">¿Estás enojada conmigo?<small>21:04</small></div>
+        <div class="m him">¿Te puedo ver hoy?<small>21:05</small></div>
+        <div class="m her">Hoy no puedo 😌<small>23:41</small></div>
         <div class="m typing him" id="typ"><i></i><i></i><i></i></div>
-        <div class="m him" id="last">Amanhã então? Por favor<small>23:41</small></div>
-        <div class="m typing him" id="typ2" aria-label="Ele está digitando"><i></i><i></i><i></i></div>
+        <div class="m him" id="last">¿Mañana entonces? Porfa<small>23:41</small></div>
+        <div class="m typing him" id="typ2" aria-label="Él está escribiendo"><i></i><i></i><i></i></div>
       </div>
     </div>
 
-    <a class="btn" id="cta1" href="quiz2.html" data-next>Quero virar esse jogo<span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-    <div class="micro"><span><i>✓</i>4 perguntas</span><span><i>✓</i>2 minutos</span><span><i>✓</i>resultado na hora</span></div>
-    <div class="proof"><span class="avs" aria-hidden="true"><i>J</i><i>M</i><i>A</i><i>C</i></span><p><b>+127 mulheres</b> fizeram esse teste<br>nas últimas 24h</p></div>
+    <a class="btn" id="cta1" href="quiz2.html" data-next>Quiero voltear la jugada<span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <div class="micro"><span><i>✓</i>4 preguntas</span><span><i>✓</i>2 minutos</span><span><i>✓</i>resultado al instante</span></div>
+    <div class="proof"><span class="avs" aria-hidden="true"><i>J</i><i>M</i><i>A</i><i>C</i></span><p><b>+127 mujeres</b> hicieron este test<br>en las últimas 24 h</p></div>
   </section>
 </div>
 
@@ -147,16 +147,16 @@ h1 em{display:block;font-style:italic;color:var(--rose);margin-top:4px}
   /* cena: ele mandando mensagem, ela no controle */
   var ms=all('#msgs .m'),typ=$('typ'),typ2=$('typ2'),last=$('last'),st=$('st');
   typ.hidden=true;last.hidden=true;typ2.hidden=true;
-  var TY='digitando<b class="dd"><i>.</i><i>.</i><i>.</i></b>';
+  var TY='escribiendo<b class="dd"><i>.</i><i>.</i><i>.</i></b>';
   function at(ms_,fn){setTimeout(fn,ms_)}
   function show(n){n.hidden=false;n.classList.add('in')}
-  at(250,function(){st.textContent='online';st.className='on'});
+  at(250,function(){st.textContent='en línea';st.className='on'});
   at(400,function(){show(ms[0])});
   at(1050,function(){show(ms[1])});
   at(1700,function(){show(ms[2])});
   at(2700,function(){show(ms[3])});
   at(3200,function(){show(typ);st.innerHTML=TY;st.className='ty'});
-  at(4300,function(){typ.hidden=true;show(last);st.textContent='online';st.className='on'});
+  at(4300,function(){typ.hidden=true;show(last);st.textContent='en línea';st.className='on'});
   /* e ele continua digitando, sem parar */
   at(5100,function(){show(typ2);st.innerHTML=TY;st.className='ty'});
 
