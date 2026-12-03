@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="es-MX">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Seu teste · 2 minutos</title>
+<title>Tu test · 2 minutos</title>
 <meta name="theme-color" content="#0E0A09">
 <!-- Pixel da Meta -->
 <script>
@@ -137,8 +137,8 @@ input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;bor
 <div class="top" id="top">
   <div class="top-in">
     <div class="top-row">
-      <button class="back" id="back" type="button" aria-label="Voltar para a pergunta anterior" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-      <span class="who" id="whoTxt">Seu teste</span>
+      <button class="back" id="back" type="button" aria-label="Regresar a la pregunta anterior" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <span class="who" id="whoTxt">Tu test</span>
       <span class="count" id="count">1 de 4</span>
     </div>
     <div class="bar"><span id="fill"></span></div>
@@ -159,13 +159,13 @@ input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;bor
     <div class="core"><span>🖤</span></div>
     <svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true"><circle class="bg" cx="66" cy="66" r="62"/><circle class="fg" id="ringFg" cx="66" cy="66" r="62"/></svg>
   </div>
-  <h2 id="loTitle">Montando seu <em>resultado…</em></h2>
-  <p>Só um instante.</p>
+  <h2 id="loTitle">Armando tu <em>resultado…</em></h2>
+  <p>Un momentito.</p>
   <ul class="lsteps" id="lsteps">
-    <li><span class="c"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Lendo suas respostas</li>
-    <li><span class="c"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Identificando seu padrão</li>
-    <li><span class="c"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Medindo o quanto ele tá ativo</li>
-    <li><span class="c"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Separando o que vira o jogo pra você</li>
+    <li><span class="c"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Leyendo tus respuestas</li>
+    <li><span class="c"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Identificando tu patrón</li>
+    <li><span class="c"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Midiendo qué tan activo está</li>
+    <li><span class="c"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Apartando lo que voltea la jugada para ti</li>
   </ul>
 </section>
 
@@ -187,38 +187,38 @@ input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;bor
   function buzz(){try{if(navigator.vibrate)navigator.vibrate(8)}catch(e){}}
 
   var name=store.get('pif_name')||'';
-  if(name)$('whoTxt').textContent=name+', seu teste';
+  if(name)$('whoTxt').textContent=name+', tu test';
 
   /* E = Entrega Antecipada · P = Plantão Emocional · L = Laço Aberto · R = Roteiro Repetido */
   var steps=[
-    {tag:'Seu momento',title:'Onde vocês <em>tão hoje?</em>',sub:'Escolhe a que mais parece com a sua história.',opts:[
-      {e:'🥶',t:'Tô com ele, mas ele esfriou',s:{E:2,P:1},r:'Ele tá ali, mas não tá. E quanto mais você tenta, mais ele relaxa.'},
-      {e:'🔁',t:'Ele some e volta. Some e volta.',s:{P:2,R:1},r:'Cada volta parece um "agora vai". É exatamente isso que te prende.'},
-      {e:'🥀',t:'Terminou, e eu quero ele de volta',s:{L:3},r:'Presta atenção: dá pra virar a dinâmica mesmo depois do fim.'},
-      {e:'🧩',t:'Tô solteira, mas sempre atraio o mesmo tipo',s:{R:3},r:'Quando o tipo se repete, o problema nunca foi o homem.'}
+    {tag:'Tu momento',title:'¿Cómo están <em>ahorita?</em>',sub:'Elige la que más se parece a tu historia.',opts:[
+      {e:'🥶',t:'Estoy con él, pero se enfrió',s:{E:2,P:1},r:'Está ahí, pero no está. Y entre más le echas ganas tú, más se relaja él.'},
+      {e:'🔁',t:'Desaparece y regresa. Desaparece y regresa.',s:{P:2,R:1},r:'Cada vez que regresa parece un "ahora sí". Justo eso es lo que te tiene atrapada.'},
+      {e:'🥀',t:'Terminamos y lo quiero de vuelta',s:{L:3},r:'Pon atención: sí se puede voltear la dinámica aunque ya hayan terminado.'},
+      {e:'🧩',t:'Estoy soltera, pero siempre atraigo al mismo tipo',s:{R:3},r:'Cuando el tipo se repite, el problema nunca fue el hombre.'}
     ]},
-    {tag:'Sua reação',title:'Ele demorou pra responder. <em>O que você faz?</em>',sub:'Seja sincera. Ninguém tá olhando.',opts:[
-      {e:'📱',t:'Mando outra mensagem, "só pra ver se chegou"',s:{E:2,P:1},r:'Cada mensagem extra diz pra ele: "pode sumir, eu continuo aqui".'},
-      {e:'👀',t:'Fico abrindo o WhatsApp pra ver se ele tá online',s:{P:3},r:'E ele sente. Homem sente quando tem alguém de plantão esperando.'},
-      {e:'🔍',t:'Releio a conversa inteira procurando onde errei',s:{P:1,L:2},r:'Você vira detetive de uma conversa que só você tá investigando.'},
-      {e:'🙃',t:'Finjo que tô de boa, mas por dentro é um caos',s:{P:2,R:1},r:'Fingir cansa em dobro: você sente tudo e ainda precisa esconder.'}
+    {tag:'Tu reacción',title:'Se tardó en contestarte. <em>¿Qué haces?</em>',sub:'Sé sincera. Nadie te está viendo.',opts:[
+      {e:'📱',t:'Le mando otro mensaje, "nomás para ver si le llegó"',s:{E:2,P:1},r:'Cada mensaje de más le dice: "puedes desaparecer, yo aquí sigo".'},
+      {e:'👀',t:'Me la paso abriendo WhatsApp para ver si está en línea',s:{P:3},r:'Y él lo siente. Un hombre siente cuando alguien está de guardia esperándolo.'},
+      {e:'🔍',t:'Releo toda la conversación buscando en qué la regué',s:{P:1,L:2},r:'Te vuelves detective de una conversación que nada más tú estás investigando.'},
+      {e:'🙃',t:'Me hago la tranquila, pero por dentro es un caos',s:{P:2,R:1},r:'Fingir cansa el doble: sientes todo y encima lo tienes que esconder.'}
     ]},
-    {type:'slider',tag:'Intensidade',title:'De 0 a 10, quanto ele <em>ocupa sua cabeça</em> hoje?',sub:'Arrasta a bolinha.'},
-    {tag:'O que dói',title:'O que mais <em>dói</em> hoje?',sub:'Última pergunta.',last:true,opts:[
-      {e:'😮‍💨',t:'A ansiedade. Meu dia gira em torno dele',s:{P:3},r:'Quando seu dia gira em torno dele, ele vira o centro. E você, a opção.'},
-      {e:'⚖️',t:'Sentir que eu dou muito e recebo pouco',s:{E:3},r:'Esse desequilíbrio não é azar. É exatamente o que dá pra inverter.'},
-      {e:'🕯️',t:'A saudade de alguém que eu quero de volta',s:{L:3},r:'Saudade não pode mandar em você. E dá pra fazer ela mudar de lado.'},
-      {e:'💭',t:'O medo de nunca ser escolhida de verdade',s:{R:2,E:1},r:'Ser escolhida não depende de você ser mais. Depende de parar de se oferecer antes.'}
+    {type:'slider',tag:'Intensidad',title:'Del 0 al 10, ¿qué tanto <em>ocupa tu cabeza</em> hoy?',sub:'Desliza la bolita.'},
+    {tag:'Lo que duele',title:'¿Qué es lo que más te <em>duele</em> hoy?',sub:'Última pregunta.',last:true,opts:[
+      {e:'😮‍💨',t:'La ansiedad. Mi día gira alrededor de él',s:{P:3},r:'Cuando tu día gira alrededor de él, él se vuelve el centro. Y tú, la opción.'},
+      {e:'⚖️',t:'Sentir que doy mucho y recibo poco',s:{E:3},r:'Ese desequilibrio no es mala suerte. Es justo lo que se puede voltear.'},
+      {e:'🕯️',t:'Extrañar a alguien que quiero de vuelta',s:{L:3},r:'Extrañarlo no puede mandar en tu vida. Y se puede lograr que ahora sea él quien te extrañe.'},
+      {e:'💭',t:'El miedo a que nunca me elijan de verdad',s:{R:2,E:1},r:'Que te elijan no depende de que seas más. Depende de que dejes de ofrecerte antes de tiempo.'}
     ]}
   ];
   function sliderText(v){
-    if(v<=3)return 'Tá mais leve. Melhor momento pra virar isso antes que piore.';
-    if(v<=6)return 'Metade da sua cabeça é dele. E ele nem faz ideia.';
-    if(v<=8)return 'Ele tá morando aí sem pagar aluguel. Isso vai mudar.';
-    return 'Exaustivo, né? Respira. Isso tem saída.';
+    if(v<=3)return 'Está más ligero. Es el mejor momento para voltearlo antes de que empeore.';
+    if(v<=6)return 'La mitad de tu cabeza es de él. Y ni se lo imagina.';
+    if(v<=8)return 'Vive ahí sin pagar renta, ¿a poco no? Eso va a cambiar.';
+    return 'Está cañón, ¿verdad? Respira. Esto tiene salida.';
   }
   function sliderLabel(v){
-    if(v<=1)return 'tô em paz';if(v<=3)return 'de vez em quando';if(v<=6)return 'boa parte do dia';if(v<=8)return 'quase o tempo todo';return 'ele mora aqui';
+    if(v<=1)return 'estoy en paz';if(v<=3)return 'de vez en cuando';if(v<=6)return 'buena parte del día';if(v<=8)return 'casi todo el tiempo';return 'vive aquí';
   }
 
   var stage=$('stage'),fill=$('fill'),count=$('count'),back=$('back'),dock=$('dock'),bub=$('bub'),nextBtn=$('nextBtn');
@@ -241,13 +241,13 @@ input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;bor
     count.textContent=(i+1)+' de '+steps.length;
     back.disabled=i===0;
     var st=steps[i];
-    nextBtn.innerHTML=(st.last?'Ver meu resultado':'Continuar')+ARR;
+    nextBtn.innerHTML=(st.last?'Ver mi resultado':'Continuar')+ARR;
     var card=document.createElement('section');card.className='q';
     card.innerHTML='<span class="tag"><b></b>'+st.tag+'</span><h1 class="qt">'+st.title+'</h1><p class="qs">'+st.sub+'</p><div class="body"></div>';
     var body=card.querySelector('.body');
     if(st.type==='slider'){
       var v=(answers[i]!=null)?answers[i]:5;answers[i]=v;
-      body.innerHTML='<div class="slider"><div class="sv"><b>'+v+'</b><small>/10</small></div><div class="slabel">'+sliderLabel(v)+'</div><input type="range" min="0" max="10" step="1" value="'+v+'" aria-label="De 0 a 10, quanto ele ocupa sua cabeça hoje"><div class="sends"><span>0 · tô em paz</span><span>10 · ele mora aqui</span></div></div>';
+      body.innerHTML='<div class="slider"><div class="sv"><b>'+v+'</b><small>/10</small></div><div class="slabel">'+sliderLabel(v)+'</div><input type="range" min="0" max="10" step="1" value="'+v+'" aria-label="Del 0 al 10, qué tanto ocupa tu cabeza hoy"><div class="sends"><span>0 · estoy en paz</span><span>10 · vive aquí</span></div></div>';
       var rng=body.querySelector('input'),sv=body.querySelector('.sv b'),sl=body.querySelector('.slabel'),deb=null,lastBand=-1;
       function band(n){return n<=3?0:n<=6?1:n<=8?2:3}
       function paint(){rng.style.setProperty('--p',(rng.value*10)+'%')}
@@ -297,12 +297,12 @@ input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;bor
     return s?s.charAt(0).toUpperCase()+s.slice(1).toLowerCase():'';
   }
   function askName(){
-    cur=steps.length;hideDock();fill.style.width='100%';count.textContent='pronto';back.disabled=false;
+    cur=steps.length;hideDock();fill.style.width='100%';count.textContent='listo';back.disabled=false;
     var card=document.createElement('section');card.className='q';
-    card.innerHTML='<span class="tag"><b></b>Quase lá</span><h1 class="qt">Seu resultado <em>tá pronto.</em></h1><p class="qs">Como você quer ser chamada?</p>'+
-      '<form class="namebox" id="nameForm" autocomplete="off" novalidate><input id="nameInp" type="text" placeholder="Seu primeiro nome" maxlength="30" enterkeyhint="go" autocapitalize="words" aria-label="Seu primeiro nome">'+
-      '<button class="btn" id="nameBtn" type="submit" disabled>Ver meu resultado'+ARR+'</button><p class="lock">🔒 Só aparece pra você</p></form>'+
-      '<button class="skip" id="skipName" type="button">pular e ver o resultado</button>';
+    card.innerHTML='<span class="tag"><b></b>Ya casi</span><h1 class="qt">Tu resultado <em>ya está listo.</em></h1><p class="qs">¿Cómo te llamas?</p>'+
+      '<form class="namebox" id="nameForm" autocomplete="off" novalidate><input id="nameInp" type="text" placeholder="Tu nombre" maxlength="30" enterkeyhint="go" autocapitalize="words" aria-label="Tu nombre">'+
+      '<button class="btn" id="nameBtn" type="submit" disabled>Ver mi resultado'+ARR+'</button><p class="lock">🔒 Solo lo ves tú</p></form>'+
+      '<button class="skip" id="skipName" type="button">saltar y ver el resultado</button>';
     stage.innerHTML='';stage.appendChild(card);window.scrollTo(0,0);
     var inp=$('nameInp'),btn=$('nameBtn');
     setTimeout(function(){try{inp.focus({preventScroll:true})}catch(e){}},300);
@@ -339,7 +339,7 @@ input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;bor
     try{if(typeof fbq==='function')fbq('track','Lead',{content_name:'Teste concluído'})}catch(e){}
     $('top').hidden=true;stage.hidden=true;
     var lo=$('loading');lo.hidden=false;window.scrollTo(0,0);
-    if(name)$('loTitle').innerHTML=esc(name)+', montando seu <em>resultado…</em>';
+    if(name)$('loTitle').innerHTML=esc(name)+', estoy armando tu <em>resultado…</em>';
     var lis=document.querySelectorAll('#lsteps li'),fg=$('ringFg'),k=0,step=reduce?150:700;
     /* o resultado vai junto no link, caso o celular não guarde nada */
     var dest=withQS('quiz17.html',{d:res.top+res.intensity});
